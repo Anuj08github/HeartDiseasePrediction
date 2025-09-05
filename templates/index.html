@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heart Disease Predictor</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      margin-top: 40px;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      width: 100%;
+      max-width: 720px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #0062ff, #00c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 26px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+    input:focus, select:focus {
+      border: 1px solid #0062ff;
+      box-shadow: 0 0 4px rgba(0,98,255,0.2);
+    }
+    .full {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+    .submit {
+      background: linear-gradient(90deg, #0062ff, #00c6ff);
+      border: none;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,98,255,0.3);
+    }
+    .result {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+    }
+    .positive {
+      background: #ffe5e5;
+      color: #d93025;
+    }
+    .negative {
+      background: #e5ffe9;
+      color: #188038;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Heart Disease Prediction</h2>
+
+    <form action="/predict" method="post">
+      <div>
+        <label>Age</label>
+        <input type="number" name="Age" step="1" required>
+      </div>
+
+      <div>
+        <label>RestingBP</label>
+        <input type="number" name="RestingBP" step="1" required>
+      </div>
+
+      <div>
+        <label>Cholesterol</label>
+        <input type="number" name="Cholesterol" step="1" required>
+      </div>
+
+      <div>
+        <label>FastingBS</label>
+        <select name="FastingBS">
+          <option value="0">0 (No)</option>
+          <option value="1">1 (Yes)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>MaxHR</label>
+        <input type="number" name="MaxHR" step="1" required>
+      </div>
+
+      <div>
+        <label>Oldpeak</label>
+        <input type="number" name="Oldpeak" step="0.1" required>
+      </div>
+
+      <div>
+        <label>Sex</label>
+        <select name="Sex">
+          <option value="F">F</option>
+          <option value="M">M</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Chest Pain Type</label>
+        <select name="ChestPainType">
+          <option value="ASY">ASY (baseline)</option>
+          <option value="ATA">ATA</option>
+          <option value="NAP">NAP</option>
+          <option value="TA">TA</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Resting ECG</label>
+        <select name="RestingECG">
+          <option value="LVH">LVH (baseline)</option>
+          <option value="Normal">Normal</option>
+          <option value="ST">ST</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Exercise Angina</label>
+        <select name="ExerciseAngina">
+          <option value="N">No</option>
+          <option value="Y">Yes</option>
+        </select>
+      </div>
+
+      <div>
+        <label>ST Slope</label>
+        <select name="ST_Slope">
+          <option value="Down">Down (baseline)</option>
+          <option value="Flat">Flat</option>
+          <option value="Up">Up</option>
+        </select>
+      </div>
+
+      <div class="full">
+        <button class="submit" type="submit">Predict</button>
+      </div>
+    </form>
+
+    {% if prediction_text %}
+      <div class="result {% if 'No' in prediction_text %}negative{% else %}positive{% endif %}">
+        {{ prediction_text }}
+      </div>
+    {% endif %}
+    
+    {% if probability_text %}
+      <div class="result">{{ probability_text }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
